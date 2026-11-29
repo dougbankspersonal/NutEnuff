@@ -58,4 +58,20 @@ div.pseudo-image.discard {
   background-image: url("../images/Cards/discard.png");
 }
 
+div.pseudo-image.vehicles-all {
+  background-image: url("../images/Cards/vehicles-all.png");
+}
+
+div.pseudo-image.vehicle-0 {
+  background-image: url("../images/Cards/vehicle-0.png");
+}
+
+div.pseudo-image.vehicle-1 {
+  background-image: url("../images/Cards/vehicle-1.png");
+}
+
+div.pseudo-image.vehicle-2 {
+  background-image: url("../images/Cards/vehicle-2.png");
+}
+
 /*# sourceMappingURL=images.css.map */

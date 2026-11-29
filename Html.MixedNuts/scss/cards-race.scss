@@ -1,0 +1,175 @@
+.card.front.race,
+.card.back.race {
+  font-family: "Bungee", sans-serif;
+  color: #fffcf8;
+  text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000,
+    3px 3px 0 #000;
+  border: 10px black solid;
+}
+
+.card.front.race {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(#f7f8ff 50%, #dde1ff);
+
+  position: relative;
+  border-width: 10px;
+  border-style: solid;
+  overflow: visible;
+
+  font-weight: normal;
+
+  .single-value-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .pseudo-image.vehicles-all {
+      height: 150px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .value {
+      font-size: 50px;
+      margin-top: -20px;
+    }
+  }
+
+  .values-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 90%;
+    height: 90%;
+
+    .value-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: solid 5px #000;
+      border-radius: 10px;
+      box-sizing: border-box;
+      filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+      width: 30%;
+      height: 100%;
+
+      .pseudo-image {
+        height: 60px;
+        width: 60px;
+        filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+      }
+
+      .value {
+        font-size: 50px;
+      }
+    }
+
+    .value-container.value-neg-2 {
+      border-color: #6e1818;
+      background: linear-gradient(#ffb7b7, #fe8282);
+    }
+
+    .value-container.value-neg-1 {
+      border-color: #6e1818;
+      background: linear-gradient(#ffdfdf, #ffbaba);
+    }
+
+    .value-container.value-0 {
+      border-color: #222;
+      background: linear-gradient(#eee, #ccc);
+    }
+
+    .value-container.value-1 {
+      border-color: #1a4b27;
+      background: linear-gradient(#efffef, #d6ffd6);
+    }
+
+    .value-container.value-2 {
+      border-color: #1a4b27;
+      background: linear-gradient(#a0ffa0, #75ff75);
+    }
+
+    .value-container.value-3 {
+      border-color: #1a4b27;
+      background: linear-gradient(#75ff75, #17ff17);
+    }
+
+  }
+}
+
+.card.front.race.good {
+  background: radial-gradient(#e3ffda 50%, #abff8f);
+  border-color: #1a4b27;
+}
+
+.card.front.race.bad {
+  background: radial-gradient(#f6b9b9 50%, #ff4343);
+  border-color: #6e1818;
+}
+
+.card.back.race {
+  background: radial-gradient(#fffec5 50%, #fffd86);
+  border-color: #8b8938;
+  position: relative;
+
+  .inset {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    position: relative;
+
+    .pseudo-image {
+      margin-top: -50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 200px;
+      height: 200px;
+      z-index: 1;
+      margin-bottom: -24px;
+    }
+
+    .title {
+      color: #fffcf8;
+      text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000,
+        3px 3px 0 #000;
+      font-weight: bold;
+      width: 80%;
+      line-height: 1;
+      /* keeps text from pushing height */
+      text-align: center;
+      white-space: nowrap;
+      /* stops wrapping in print */
+      overflow: hidden;
+      /* ensures it won’t spill */
+    }
+
+    .title.small {
+      font-size: 30px;
+      z-index: 2;
+      margin-top: -20px;
+    }
+
+    .title.big {
+      font-size: 50px;
+      z-index: 3;
+    }
+
+    .shift {
+      font-family: "Nunito Sans";
+      font-size: 25px;
+      color: #332211;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+div.ctr-tiles-board {
+  div.row {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    div.space {
+      width: 100px;
+      height: 100px;
+      background-image: url("../images/Cards/ctr-tiles-board.png");
+      border: 4px solid black;
+      border-radius: 10px;
+      position: relative;
+
+      div.number {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        font-size: 16px;
+        font-family: "Bungee", sans-serif;
+        color: #fffcf8;
+        text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
+          1px 1px 0 #000;
+      }
+    }
+  }
+}

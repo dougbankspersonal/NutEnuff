@@ -4,14 +4,14 @@ define(["dojo/domReady!"], function () {
   const gMinPlayers = 2;
 
   // Nut colors: alphabetical.
-  const almondBackgroundColor = "#ffb4b4";
-  const brazilBackgroundColor = "#ffd79b";
-  const cashewBackgroundColor = "#f4ffae";
-  const hazelnutBackgroundColor = "#cdffa2";
-  const macadamiaBackgroundColor = "#9bffe8";
-  const peanutBackgroundColor = "#97aaff";
-  const pistachioBackgroundColor = "#A486FF";
-  const walnutBackgroundColor = "#FF83D4";
+  const almondBackgroundColor = "#ff6363";
+  const brazilBackgroundColor = "#ffc977";
+  const cashewBackgroundColor = "#edff7b";
+  const hazelnutBackgroundColor = "#afff69";
+  const macadamiaBackgroundColor = "#65ffdb";
+  const peanutBackgroundColor = "#7c94ff";
+  const pistachioBackgroundColor = "#865eff";
+  const walnutBackgroundColor = "#ff60c7";
 
   const badNutBackgroundColor = "#9e9e9e";
 
