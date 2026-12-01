@@ -21,7 +21,7 @@
   border-style: solid;
   overflow: visible;
 }
-.card.front.nuts .drop_shadow.pseudo-image {
+.card.front.nuts .drop-shadow.pseudo-image {
   filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.4));
 }
 .card.front.nuts .main-wrapper {

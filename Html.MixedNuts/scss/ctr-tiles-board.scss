@@ -1,3 +1,13 @@
+:root {
+  --title-font: "Bangers", cursive;
+  --body-font: "Nunito", sans-serif;
+}
+
+body {
+  font-family: var(--body-font);
+  font-weight: 600;
+}
+
 div.ctr-tiles-board {
   div.row {
     display: flex;
@@ -5,10 +15,21 @@ div.ctr-tiles-board {
     justify-content: flex-start;
     align-items: flex-start;
 
+    div.space.start {
+      background-image: url("../images/Cards/space-start.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+
+      div.number {
+        color: #d7d7d7;
+      }
+    }
+
     div.space {
       width: 100px;
       height: 100px;
-      background-image: url("../images/Cards/ctr-tiles-board.png");
+      background-image: url("../images/Cards/asphalt.png");
       border: 4px solid black;
       border-radius: 10px;
       position: relative;
@@ -17,8 +38,7 @@ div.ctr-tiles-board {
         position: absolute;
         top: 5px;
         left: 5px;
-        font-size: 16px;
-        font-family: "Bungee", sans-serif;
+        font-size: 24px;
         color: #fffcf8;
         text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
           1px 1px 0 #000;

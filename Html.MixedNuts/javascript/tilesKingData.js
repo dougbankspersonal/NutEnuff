@@ -23,7 +23,7 @@ define([
       parent,
       ["reward"],
       "reward",
-      gameInfo.getKingPoints(nutType) + gameInfo.coinString,
+      gameInfo.getKingPoints(nutType) + gameInfo.speedString,
     );
   }
 

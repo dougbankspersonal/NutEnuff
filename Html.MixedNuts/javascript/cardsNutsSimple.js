@@ -23,7 +23,7 @@ define([
   // Constants
   //
   //-----------------------------------------
-  const dropShadowClass = "drop_shadow";
+  const dropShadowClass = "drop-shadow";
   const defaultFontSizePx = 24;
 
   const collectibleItemSize = 55;

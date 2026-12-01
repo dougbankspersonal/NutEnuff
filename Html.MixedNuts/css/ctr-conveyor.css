@@ -1,0 +1,51 @@
+:root {
+  --title-font: "Bangers", cursive;
+  --body-font: "Nunito", sans-serif;
+}
+
+body {
+  font-family: var(--body-font);
+  font-weight: 600;
+}
+
+div.ctr-conveyor {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 3730px;
+  height: 214px;
+  background-image: url("../images/ctr-conveyor-h-31.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+div.ctr-conveyor div.card-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+div.ctr-conveyor div.card-slot div.card {
+  width: 114px;
+  height: 158px;
+  border: solid 1px black;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.5333333333);
+}
+div.ctr-conveyor div.card-slot div.text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  box-sizing: border-box;
+  font-size: 30px;
+  background: linear-gradient(135deg, #e8c994 0%, #f5e1bb 30%, #ecd2a3 65%, #dfbc85 100%);
+  box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.25);
+  border: solid 4px #6f5326;
+  border-radius: 5px;
+}
+
+/*# sourceMappingURL=ctr-conveyor.css.map */

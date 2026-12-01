@@ -23,9 +23,8 @@ define([
   // Constants
   //
   //-----------------------------------------
-  const dropShadowClass = "drop_shadow";
-  const defaultFontSizePx = 24;
-
+  const dropShadowClass = "drop-shadow";
+  const defaultFontSizePx = 40;
   const collectibleItemSize = 55;
 
   //-----------------------------------------
@@ -80,7 +79,12 @@ define([
     );
 
     for (var i = 0; i < imageCount; i++) {
-      var imageClasses = [dropShadowClass, "component-image", imageClass];
+      var imageClasses = [
+        dropShadowClass,
+        "component-image",
+        imageClass,
+        "image-count-" + imageCount,
+      ];
       if (imageCount > 1) {
         imageClasses.push("image-" + i);
       }
@@ -89,7 +93,13 @@ define([
     }
   }
 
-  function addStandardCraftingInfo(parentNode, itemType, itemCount, points) {
+  function addStandardCraftingInfo(
+    parentNode,
+    itemType,
+    itemCount,
+    points,
+    object,
+  ) {
     debugLog(
       "addStandardCraftingInfo",
       "itemType = " +
@@ -105,19 +115,62 @@ define([
       "craftWrapper",
     );
 
-    addCollectibleItemSetIndicator(craftingNode, itemType, itemCount);
-    htmlUtils.addDiv(craftingNode, ["separator"], "separator", "/");
-    htmlUtils.addDiv(
-      craftingNode,
-      ["points"],
-      "points",
-      points.toString() + gameInfo.coinString,
+    var fuelNode = htmlUtils.addDiv(craftingNode, ["fuel"], "fuel");
+    var movementNode = htmlUtils.addDiv(craftingNode, ["movement"], "movement");
+
+    htmlUtils.addDiv(fuelNode, ["section-title"], "fuel-text", "Fuel Required");
+    var fuelFormulaNode = htmlUtils.addDiv(
+      fuelNode,
+      ["fuel-formula"],
+      "fuel-formula",
     );
+    htmlUtils.addDiv(
+      fuelFormulaNode,
+      ["formula-text"],
+      "formula-text",
+      itemCount + " X ",
+    );
+    htmlUtils.addImage(
+      fuelFormulaNode,
+      [itemType, "nut", "dark-shadowed"],
+      itemType,
+    );
+
+    if (points) {
+      htmlUtils.addDiv(
+        movementNode,
+        ["section-title"],
+        "movement-text",
+        "Movement",
+      );
+      htmlUtils.addDiv(
+        movementNode,
+        ["formula-text"],
+        "formula-text",
+        "+ " + points,
+      );
+    } else {
+      console.assert(object != null, "Object is null when points are 0");
+      htmlUtils.addDiv(
+        movementNode,
+        ["section-title"],
+        "movement-text",
+        "Reward",
+      );
+      htmlUtils.addImage(
+        movementNode,
+        [object, "object", dropShadowClass],
+        "object",
+      );
+    }
   }
 
   function maybeAddStandardCraftingNode(parentNode, cardConfig) {
     var craftingNode = null;
-    if (cardConfig.craft && cardConfig.craft.points != 0) {
+    if (
+      cardConfig.craft &&
+      (cardConfig.craft.points != 0 || cardConfig.craft.object != null)
+    ) {
       var craftConfig = cardConfig.craft;
       var imageClass = cardConfig.imageClass;
       addStandardCraftingInfo(
@@ -125,6 +178,7 @@ define([
         imageClass,
         craftConfig.number,
         craftConfig.points,
+        craftConfig.object,
       );
     }
     return craftingNode;
@@ -158,11 +212,6 @@ define([
         "#ffffff",
         0.5,
       );
-
-      domStyle.set(titleInnerWrapperNode, {
-        "border-color": titleBorderColor,
-        background: titleBackgroundColor,
-      });
 
       var titleNode = htmlUtils.addDiv(
         titleInnerWrapperNode,
@@ -201,9 +250,8 @@ define([
     var mainWrapper = htmlUtils.addDiv(parent, ["main-wrapper"], "mainWapper");
     // These are the icons in upper left and lower corner of card.
     addCardImageNode(mainWrapper, cardConfig);
-    maybeAddStandardCraftingNode(mainWrapper, cardConfig);
     addTextNode(mainWrapper, cardConfig);
-
+    maybeAddStandardCraftingNode(mainWrapper, cardConfig);
     addTitleNode(parent, cardConfig);
   }
 
@@ -214,27 +262,16 @@ define([
 
     var insetNode = htmlUtils.addDiv(backNode, ["inset"], "inset");
 
-    var imageNode = htmlUtils.addImage(insetNode, ["squirrel"], "squirrel");
+    var imageNode = htmlUtils.addImage(
+      insetNode,
+      ["squirrel-car"],
+      "squirrel-car",
+    );
 
     htmlUtils.addDiv(insetNode, ["title", "small"], "title-small", "Nut");
     htmlUtils.addDiv(insetNode, ["title", "big"], "title-big", "Enuff");
 
     return backNode;
-  }
-
-  function getBorderColor(cardConfig) {
-    if (
-      cardConfig.nutType == gameInfo.nutTypes.DoublePeanut ||
-      cardConfig.nutType == gameInfo.nutTypes.DoubleAlmond ||
-      cardConfig.nutType == gameInfo.nutTypes.DoubleCashew ||
-      cardConfig.nutType == gameInfo.nutTypes.DoubleMacadamia
-    ) {
-      return "#ffed64";
-    }
-
-    var nutColor = gameInfo.nutColors[cardConfig.nutType];
-    var adjustedColor = genericUtils.darkenColor(nutColor, 50);
-    return adjustedColor;
   }
 
   function addCardFront(parent, index) {
@@ -264,9 +301,18 @@ define([
     classArray.push("nuts");
     classArray.push(cardConfig.nutType);
     var cardFrontNode = cards.addCardFront(parent, classArray, id);
-    var borderColor = getBorderColor(cardConfig);
+    var borderColor = genericUtils.moveColorTowards(
+      cardConfig.color,
+      "#000000",
+      50,
+    );
+    var lighterShade = genericUtils.moveColorTowards(
+      cardConfig.color,
+      "#ffffff",
+      20,
+    );
     domStyle.set(cardFrontNode, {
-      background: `radial-gradient(#ffffff 50%, ${cardConfig.color}`,
+      background: `radial-gradient(${cardConfig.color} 50%, ${lighterShade}`,
       "border-color": borderColor,
     });
 

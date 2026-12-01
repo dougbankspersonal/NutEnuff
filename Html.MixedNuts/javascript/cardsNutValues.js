@@ -44,7 +44,7 @@ define([
         rowNode,
         ["points"],
         "points",
-        ": " + points + gameInfo.coinString,
+        ": " + points + gameInfo.speedString,
       );
 
       if (points == 0) {
@@ -65,7 +65,7 @@ define([
       cardBackNode,
       ["title", "coin"],
       "coin",
-      gameInfo.coinString,
+      gameInfo.speedString,
     );
 
     return cardBackNode;

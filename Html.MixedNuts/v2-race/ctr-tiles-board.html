@@ -68,24 +68,32 @@
           "ctr-tiles-board",
         );
 
-        const gNumBoardSpaces = 65;
-        const gSpacesPerRwo = 10;
+        var gRaceSpaces = 50;
+        var gStartSpaces = 6;
+        var gTotalSpaces = gRaceSpaces + gStartSpaces;
+        var gSpacesPerR0w = 10;
 
-        var rowNode;
-        for (var i = 0; i < gNumBoardSpaces; i++) {
-          if (i % gSpacesPerRwo === 0) {
+        for (var i = 0; i < gTotalSpaces; i++) {
+          console.log("Doug: i = " + i);
+          var spaceNumber = i - gStartSpaces + 1;
+          if (i % gSpacesPerR0w === 0) {
             rowNode = htmlUtils.addDiv(ctrTilesBoardNode, ["row"], "row");
           }
-          var spaceNode = htmlUtils.addDiv(rowNode, ["space"], "space");
+
+          var classes = ["space"];
+          if (spaceNumber <= 0) {
+            classes.push("start");
+          }
+          var spaceNode = htmlUtils.addDiv(rowNode, classes, "space");
+
           var numberNode = htmlUtils.addDiv(
             spaceNode,
             ["number"],
             "number",
-            i + 1,
+            spaceNumber,
           );
         }
       });
     </script>
   </body>
-  .
 </html>

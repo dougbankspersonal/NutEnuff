@@ -20,7 +20,7 @@ define([
   function addDiscardFace(parent) {
     colorDiv(parent, "#bbbbbb");
     htmlUtils.addImage(parent, ["discard"], "discard");
-    htmlUtils.addDiv(parent, ["reward"], "reward", "-1" + gameInfo.coinString);
+    htmlUtils.addDiv(parent, ["reward"], "reward", "-1" + gameInfo.speedString);
 
     htmlUtils.addDiv(parent, ["counter-box"], "counter-box");
   }
@@ -47,7 +47,7 @@ define([
       parent,
       ["reward"],
       "reward",
-      gameInfo.getCraftPoints(nutType) + gameInfo.coinString,
+      gameInfo.getCraftPoints(nutType) + gameInfo.speedString,
     );
     htmlUtils.addDiv(parent, ["counter-box"], "counter-box");
   }

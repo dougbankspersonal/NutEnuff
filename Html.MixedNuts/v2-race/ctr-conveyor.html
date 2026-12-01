@@ -1,0 +1,93 @@
+<html>
+  <head>
+    <title>Ctr: Conveyor</title>
+    <link rel="stylesheet" href="../css/images.css" />
+    <link rel="stylesheet" href="../css/ctr-conveyor.css" />
+    <link rel="stylesheet" href="../SharedWebBoardGame/css/cards.css" />
+    <link rel="stylesheet" href="../SharedWebBoardGame/css/main.css" />
+    <link rel="stylesheet" href="../SharedWebBoardGame/css/image.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito+Sans:opsz,wght@6..12,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type" />
+    <style type="text/css"></style>
+  </head>
+
+  <body id="body">
+    <!-- configure Dojo -->
+    <script>
+      // Instead of using data-dojo-config, we're creating a dojoConfig
+      // object *before* we load dojo.js; they're functionally identical,
+      // it's just easier to read this approach with a larger configuration.
+      var dojoConfig = {
+        baseUrl: "..",
+        async: true,
+        // This code registers the correct location of the "demo"
+        // package so we can load Dojo from the CDN whilst still
+        // being able to load local modules
+        packages: [
+          { name: "dojo", location: "../../bower_components/dojo" },
+          { name: "javascript", location: "javascript" },
+          {
+            name: "sharedJavascript",
+            location: "SharedWebBoardgame/javascript",
+          },
+        ],
+      };
+    </script>
+    <!-- load Dojo -->
+    <script src="../../../bower_components/dojo/dojo.js"></script>
+
+    <script>
+      require([
+        "dojo/dom",
+        "sharedJavascript/cards",
+        "sharedJavascript/debugLog",
+        "sharedJavascript/genericMeasurements",
+        "sharedJavascript/genericUtils",
+        "sharedJavascript/htmlUtils",
+        "sharedJavascript/systemConfigs",
+      ], function (
+        dom,
+        cards,
+        debugLogModule,
+        genericMeasurements,
+        genericUtils,
+        htmlUtils,
+        systemConfigs,
+      ) {
+        var debugLog = debugLogModule.debugLog;
+
+        var bodyNode = dom.byId("body");
+        var ctrConveyorNode = htmlUtils.addDiv(
+          bodyNode,
+          ["ctr-conveyor"],
+          "ctr-conveyor",
+        );
+
+        var cardsPerPlayer = 6;
+        var totalCards = cardsPerPlayer * 5 + 1;
+
+        for (var i = 0; i < totalCards; i++) {
+          var spaceNumber = i + 1;
+          var cardSlotNode = htmlUtils.addDiv(
+            ctrConveyorNode,
+            ["card-slot"],
+            "card-slot",
+          );
+
+          var textNode = htmlUtils.addDiv(
+            cardSlotNode,
+            ["text"],
+            "text",
+            spaceNumber.toString(),
+          );
+          var cardNode = htmlUtils.addDiv(cardSlotNode, ["card"], "card");
+        }
+      });
+    </script>
+  </body>
+</html>

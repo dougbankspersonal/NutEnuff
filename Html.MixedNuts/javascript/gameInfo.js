@@ -4,16 +4,16 @@ define(["dojo/domReady!"], function () {
   const gMinPlayers = 2;
 
   // Nut colors: alphabetical.
-  const almondBackgroundColor = "#ff6363";
-  const brazilBackgroundColor = "#ffc977";
-  const cashewBackgroundColor = "#edff7b";
-  const hazelnutBackgroundColor = "#afff69";
-  const macadamiaBackgroundColor = "#65ffdb";
-  const peanutBackgroundColor = "#7c94ff";
-  const pistachioBackgroundColor = "#865eff";
-  const walnutBackgroundColor = "#ff60c7";
+  const peanutThemeColor = "#B49AC8";
+  const cashewThemeColor = "#518D88";
+  const almondThemeColor = "#883747";
+  const macadamiaThemeColor = "#E8DBBD";
+  const walnutThemeColor = "#C16B39";
 
-  const badNutBackgroundColor = "#9e9e9e";
+  const brazilThemeColor = "#ffc977";
+  const hazelnutThemeColor = "#afff69";
+  const pistachioThemeColor = "#865eff";
+  const badNutThemeColor = "#9e9e9e";
 
   // Nut types: alphabetical.
   const gNutTypes = {
@@ -35,34 +35,34 @@ define(["dojo/domReady!"], function () {
 
   const gNutNames = {
     [gNutTypes.Almond]: "Almond",
-    [gNutTypes.DoubleAlmond]: "Double<br>Almond",
+    [gNutTypes.DoubleAlmond]: "2 x Almond",
     [gNutTypes.Brazil]: "Brazil Nut",
     [gNutTypes.Cashew]: "Cashew",
-    [gNutTypes.DoubleCashew]: "Double<br>Cashew",
+    [gNutTypes.DoubleCashew]: "2 x Cashew",
     [gNutTypes.Hazelnut]: "Hazelnut",
     [gNutTypes.Macadamia]: "Macadamia",
-    [gNutTypes.DoubleMacadamia]: "Double<br>Macadamia",
+    [gNutTypes.DoubleMacadamia]: "2 x Macadamia",
     [gNutTypes.Peanut]: "Peanut",
-    [gNutTypes.DoublePeanut]: "Double<br>Peanut",
+    [gNutTypes.DoublePeanut]: "2 x Peanut",
     [gNutTypes.Pistachio]: "Pistachio",
     [gNutTypes.Walnut]: "Walnut",
     [gNutTypes.BadNut]: "Bad Nut",
   };
 
   const gNutColors = {
-    [gNutTypes.Almond]: almondBackgroundColor,
-    [gNutTypes.Brazil]: brazilBackgroundColor,
-    [gNutTypes.Cashew]: cashewBackgroundColor,
-    [gNutTypes.Hazelnut]: hazelnutBackgroundColor,
-    [gNutTypes.Macadamia]: macadamiaBackgroundColor,
-    [gNutTypes.Peanut]: peanutBackgroundColor,
-    [gNutTypes.DoubleAlmond]: almondBackgroundColor,
-    [gNutTypes.DoubleCashew]: cashewBackgroundColor,
-    [gNutTypes.DoubleMacadamia]: macadamiaBackgroundColor,
-    [gNutTypes.DoublePeanut]: peanutBackgroundColor,
-    [gNutTypes.Pistachio]: pistachioBackgroundColor,
-    [gNutTypes.Walnut]: walnutBackgroundColor,
-    [gNutTypes.BadNut]: badNutBackgroundColor,
+    [gNutTypes.Almond]: almondThemeColor,
+    [gNutTypes.Brazil]: brazilThemeColor,
+    [gNutTypes.Cashew]: cashewThemeColor,
+    [gNutTypes.Hazelnut]: hazelnutThemeColor,
+    [gNutTypes.Macadamia]: macadamiaThemeColor,
+    [gNutTypes.Peanut]: peanutThemeColor,
+    [gNutTypes.DoubleAlmond]: almondThemeColor,
+    [gNutTypes.DoubleCashew]: cashewThemeColor,
+    [gNutTypes.DoubleMacadamia]: macadamiaThemeColor,
+    [gNutTypes.DoublePeanut]: peanutThemeColor,
+    [gNutTypes.Pistachio]: pistachioThemeColor,
+    [gNutTypes.Walnut]: walnutThemeColor,
+    [gNutTypes.BadNut]: badNutThemeColor,
   };
 
   const gNutTypesArray = [
@@ -71,11 +71,15 @@ define(["dojo/domReady!"], function () {
     gNutTypes.Cashew,
     gNutTypes.Macadamia,
     gNutTypes.Walnut,
-    gNutTypes.Pistachio,
-    gNutTypes.Hazelnut,
+    gNutTypes.DoublePeanut,
+    gNutTypes.DoubleAlmond,
+    gNutTypes.DoubleCashew,
+    gNutTypes.DoubleMacadamia,
+    gNutTypes.BadNut,
   ];
 
   const gCoinString = "🪙";
+  const gSpeedString = "⚡";
   const gPackageString = "📦";
 
   function getCraftNumber(nutType) {
@@ -115,17 +119,20 @@ define(["dojo/domReady!"], function () {
     if (nutType == gNutTypes.Peanut || nutType == gNutTypes.DoublePeanut) {
       return 2;
     }
-    if (
-      nutType == gNutTypes.Almond ||
-      nutType == gNutTypes.Walnut ||
-      nutType == gNutTypes.DoubleAlmond
-    ) {
+    if (nutType == gNutTypes.Almond || nutType == gNutTypes.DoubleAlmond) {
       return 3;
     }
     if (nutType == gNutTypes.Cashew || nutType == gNutTypes.DoubleCashew) {
       return 4;
     }
     return 0;
+  }
+
+  function getCraftObject(nutType) {
+    if (nutType == gNutTypes.Walnut) {
+      return "zoomies";
+    }
+    return null;
   }
 
   return {
@@ -138,10 +145,12 @@ define(["dojo/domReady!"], function () {
     nutColors: gNutColors,
 
     coinString: gCoinString,
+    speedString: gSpeedString,
     packageString: gPackageString,
 
     getCraftNumber: getCraftNumber,
     getCraftPoints: getCraftPoints,
     getKingPoints: getKingPoints,
+    getCraftObject: getCraftObject,
   };
 });
